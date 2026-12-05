@@ -2,8 +2,30 @@ apiVersion: v1
 entries:
   dash:
   - apiVersion: v2
+    appVersion: 0.7.23
+    created: "2026-12-05T09:09:10.643132197Z"
+    description: Dash, a start page for a Kubernetes cluster that finds its apps through
+      their Ingresses
+    digest: d9f644498a20d1629ebee6b84fd02e6843e92f5a39a9f5eeca6bf35d3682b6e2
+    home: https://github.com/guided-traffic/dash
+    keywords:
+    - dashboard
+    - start-page
+    - ingress
+    - discovery
+    maintainers:
+    - name: Guided Traffic
+      url: https://github.com/guided-traffic
+    name: dash
+    sources:
+    - https://github.com/guided-traffic/dash
+    type: application
+    urls:
+    - https://guided-traffic.github.io/dash/dash-0.7.23.tgz
+    version: 0.7.23
+  - apiVersion: v2
     appVersion: 0.7.22
-    created: "2026-12-04T02:40:07.741076444Z"
+    created: "2026-12-05T09:09:10.642087627Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: a0bd8989332aa5c5d6f9f21482eac74e403b7407fd5cbf90ded3c9a9468a6065
@@ -25,7 +47,7 @@ entries:
     version: 0.7.22
   - apiVersion: v2
     appVersion: 0.7.21
-    created: "2026-12-04T02:40:07.738413799Z"
+    created: "2026-12-05T09:09:10.641037185Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 043ffd85b06dfa3d257c4ddbd4663126c796818d77c5a937f15be73791173019
@@ -47,7 +69,7 @@ entries:
     version: 0.7.21
   - apiVersion: v2
     appVersion: 0.7.20
-    created: "2026-12-04T02:40:07.73739938Z"
+    created: "2026-12-05T09:09:10.639795742Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: c3162a115fdcc85df1fe5774c0d9b327ef8ff277a42f0eb6d16669c07f8b9130
@@ -69,7 +91,7 @@ entries:
     version: 0.7.20
   - apiVersion: v2
     appVersion: 0.7.19
-    created: "2026-12-04T02:40:07.735453511Z"
+    created: "2026-12-05T09:09:10.636715211Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 354e138b28504034533648ea8c3c0f6de53f4e58d69a546eedc1ac435913f3bf
@@ -91,7 +113,7 @@ entries:
     version: 0.7.19
   - apiVersion: v2
     appVersion: 0.7.18
-    created: "2026-12-04T02:40:07.734480982Z"
+    created: "2026-12-05T09:09:10.635943615Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 08eee15c641233ee7e97b1b2edf7aa8d574dfd08ed0200e242213d58b7e02041
@@ -113,7 +135,7 @@ entries:
     version: 0.7.18
   - apiVersion: v2
     appVersion: 0.7.17
-    created: "2026-12-04T02:40:07.733323492Z"
+    created: "2026-12-05T09:09:10.635125883Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 6d44522d67a54983af60e1811f7269ee7f7bfd41a21426d9ac6fc8ba6f1fce9b
@@ -135,7 +157,7 @@ entries:
     version: 0.7.17
   - apiVersion: v2
     appVersion: 0.7.16
-    created: "2026-12-04T02:40:07.731680646Z"
+    created: "2026-12-05T09:09:10.634074399Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 40bfa254e4a621d252f040307840d32a473a80f48afabe818653048adcdca4db
@@ -157,7 +179,7 @@ entries:
     version: 0.7.16
   - apiVersion: v2
     appVersion: 0.7.15
-    created: "2026-12-04T02:40:07.72977877Z"
+    created: "2026-12-05T09:09:10.633162239Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 92f140253f5054cb3143b04ea81b7cd1661792f476f3693bba08cf31711db4a0
@@ -179,7 +201,7 @@ entries:
     version: 0.7.15
   - apiVersion: v2
     appVersion: 0.7.14
-    created: "2026-12-04T02:40:07.725791478Z"
+    created: "2026-12-05T09:09:10.632295604Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 295d22de7fc94d8c265acafe345e1d7defbfb2e793d043b94b65810327e8069c
@@ -201,7 +223,7 @@ entries:
     version: 0.7.14
   - apiVersion: v2
     appVersion: 0.7.13
-    created: "2026-12-04T02:40:07.724656353Z"
+    created: "2026-12-05T09:09:10.631495623Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 5b2d062a52b8a22240ba737e1170d9604682e8fb0206f92ad8f4dd2788408cf1
@@ -223,7 +245,7 @@ entries:
     version: 0.7.13
   - apiVersion: v2
     appVersion: 0.7.12
-    created: "2026-12-04T02:40:07.723348399Z"
+    created: "2026-12-05T09:09:10.630673352Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: e1c485d7a19b8491a5010a0df9795c6ec361dc9e3b75ef51db28cfd3ed86caca
@@ -245,7 +267,7 @@ entries:
     version: 0.7.12
   - apiVersion: v2
     appVersion: 0.7.11
-    created: "2026-12-04T02:40:07.722087414Z"
+    created: "2026-12-05T09:09:10.629800556Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 4ce38c1556f9429e1bafdf6a9b87a88337d6cf2d37f81ec2fa5724226d8dd499
@@ -267,7 +289,7 @@ entries:
     version: 0.7.11
   - apiVersion: v2
     appVersion: 0.7.10
-    created: "2026-12-04T02:40:07.720715931Z"
+    created: "2026-12-05T09:09:10.627435925Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: c17beceabe090fb922d245d9c5f3e4743040a206d33fac6d9f7a82fdfeada1be
@@ -289,7 +311,7 @@ entries:
     version: 0.7.10
   - apiVersion: v2
     appVersion: 0.7.9
-    created: "2026-12-04T02:40:07.756809135Z"
+    created: "2026-12-05T09:09:10.649056103Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 02c66f3cf78c9630021362735dbb13f1c17b89e843d024199f32ea3559d7d9a2
@@ -311,7 +333,7 @@ entries:
     version: 0.7.9
   - apiVersion: v2
     appVersion: 0.7.8
-    created: "2026-12-04T02:40:07.755597374Z"
+    created: "2026-12-05T09:09:10.648076595Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: ef0149e19aba5fce577aa6e495a86e99b2949834005583a56f333180a8688908
@@ -333,7 +355,7 @@ entries:
     version: 0.7.8
   - apiVersion: v2
     appVersion: 0.7.7
-    created: "2026-12-04T02:40:07.754348633Z"
+    created: "2026-12-05T09:09:10.647263882Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: f9de8fc82657b9cac9b746a8be2a2f61766ea3d08fc081d14bf52fae6cb4ec1c
@@ -355,7 +377,7 @@ entries:
     version: 0.7.7
   - apiVersion: v2
     appVersion: 0.7.6
-    created: "2026-12-04T02:40:07.752598532Z"
+    created: "2026-12-05T09:09:10.646353123Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 166f6c555cbd957335856f612e9f5a95f1c06930cb41264c3843dd263e3f5f24
@@ -377,7 +399,7 @@ entries:
     version: 0.7.6
   - apiVersion: v2
     appVersion: 0.7.5
-    created: "2026-12-04T02:40:07.746826808Z"
+    created: "2026-12-05T09:09:10.645542243Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: c17cf81e66fa1024c69f9c207499d51b3025f295395e7da83f26a11b943a95b2
@@ -399,7 +421,7 @@ entries:
     version: 0.7.5
   - apiVersion: v2
     appVersion: 0.7.4
-    created: "2026-12-04T02:40:07.744509636Z"
+    created: "2026-12-05T09:09:10.644721726Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 288ecb4295872a100c997e9106c9364111c3b82abdeb6425e73c3e4ecb456164
@@ -421,7 +443,7 @@ entries:
     version: 0.7.4
   - apiVersion: v2
     appVersion: 0.7.3
-    created: "2026-12-04T02:40:07.742891887Z"
+    created: "2026-12-05T09:09:10.643929632Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: f6c483cae264f29eab98edf8e30affb488ed242336ddbe7d393fbecdff42e5df
@@ -443,7 +465,7 @@ entries:
     version: 0.7.3
   - apiVersion: v2
     appVersion: 0.7.2
-    created: "2026-12-04T02:40:07.73637894Z"
+    created: "2026-12-05T09:09:10.637554374Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 1b916a8fc4c1a914fb4ac12856745a813e086afab152549cb2a6850a3333f165
@@ -465,7 +487,7 @@ entries:
     version: 0.7.2
   - apiVersion: v2
     appVersion: 0.7.1
-    created: "2026-12-04T02:40:07.719411994Z"
+    created: "2026-12-05T09:09:10.626538582Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 57c82d3ad45604f475413efeb38d9a716eaac8bb87c61020cdd2b8471f4c66da
@@ -487,7 +509,7 @@ entries:
     version: 0.7.1
   - apiVersion: v2
     appVersion: 0.7.0
-    created: "2026-12-04T02:40:07.718169024Z"
+    created: "2026-12-05T09:09:10.625692756Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 1347c6a25a16a2c0854b319326df24b43d07b704edb8065e908dc9ff1240efd9
@@ -509,7 +531,7 @@ entries:
     version: 0.7.0
   - apiVersion: v2
     appVersion: 0.6.3
-    created: "2026-12-04T02:40:07.716880358Z"
+    created: "2026-12-05T09:09:10.624874012Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: a2d1196f65da126aedf7ffd33d8edcfb5557ba6bccfa2864fae26f8318cf2871
@@ -531,7 +553,7 @@ entries:
     version: 0.6.3
   - apiVersion: v2
     appVersion: 0.6.2
-    created: "2026-12-04T02:40:07.715842886Z"
+    created: "2026-12-05T09:09:10.624081046Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: c04718988f8685ef07c5df865834bab40b4f030cc3399a64ed1d559c77836c73
@@ -553,7 +575,7 @@ entries:
     version: 0.6.2
   - apiVersion: v2
     appVersion: 0.6.1
-    created: "2026-12-04T02:40:07.714689764Z"
+    created: "2026-12-05T09:09:10.623317736Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 472c4b740ae94c3a2cf6a5223335f167abbe25e01299600a963218eb234692b9
@@ -575,7 +597,7 @@ entries:
     version: 0.6.1
   - apiVersion: v2
     appVersion: 0.6.0
-    created: "2026-12-04T02:40:07.713414954Z"
+    created: "2026-12-05T09:09:10.62252461Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 224deb70ced463b37e71cf2861bd801acc599ce09d30f7e7b2b893cb4a1d1b88
@@ -597,7 +619,7 @@ entries:
     version: 0.6.0
   - apiVersion: v2
     appVersion: 0.5.0
-    created: "2026-12-04T02:40:07.71195291Z"
+    created: "2026-12-05T09:09:10.621641233Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 3299bafca502b16b103f7ffb5d0912d44a2dfa4199268fcba6d7b1068de500e7
@@ -619,7 +641,7 @@ entries:
     version: 0.5.0
   - apiVersion: v2
     appVersion: 0.4.1
-    created: "2026-12-04T02:40:07.710702885Z"
+    created: "2026-12-05T09:09:10.620881329Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: dcc2b27856a3a9cb6d1cf545fc88d23b5ae5f075c1860e697a15041b66a1f497
@@ -641,7 +663,7 @@ entries:
     version: 0.4.1
   - apiVersion: v2
     appVersion: 0.4.0
-    created: "2026-12-04T02:40:07.709196757Z"
+    created: "2026-12-05T09:09:10.620120895Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 0fb67ae9c629b4cdcab262165058aeacb17428b1fcb95eb1e679737a0b45bf10
@@ -663,7 +685,7 @@ entries:
     version: 0.4.0
   - apiVersion: v2
     appVersion: 0.3.0
-    created: "2026-12-04T02:40:07.707853356Z"
+    created: "2026-12-05T09:09:10.619316848Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: b084a58ac9cd6b6173e248488d55c5fca3afebe1fc5922074d8637aa5641a4e3
@@ -685,7 +707,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-12-04T02:40:07.7044605Z"
+    created: "2026-12-05T09:09:10.618494557Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: 84d192405fb51fa0a870bd75311d6b83e1a62a0bc5d5ca0948c5fbceb2ad2b5c
@@ -707,7 +729,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-12-04T02:40:07.701901521Z"
+    created: "2026-12-05T09:09:10.617610359Z"
     description: Dash, a start page for a Kubernetes cluster that finds its apps through
       their Ingresses
     digest: bd2cc4c62f6315ce0a168d905900e67c2fa8137c170adeba9b2968e1367a6a40
@@ -727,4 +749,4 @@ entries:
     urls:
     - https://guided-traffic.github.io/dash/dash-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T02:40:07.700126154Z"
+generated: "2026-12-05T09:09:10.614655464Z"
