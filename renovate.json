@@ -20,6 +20,9 @@
   "prHourlyLimit": 0,
   "branchConcurrentLimit": 0,
   "rebaseWhen": "conflicted",
+  "constraints": {
+    "npm": "^11"
+  },
   "postUpdateOptions": [
     "gomodTidy",
     "gomodUpdateImportPaths"
@@ -166,11 +169,6 @@
       "groupName": "Release tooling",
       "groupSlug": "release-tooling",
       "automerge": true
-    },
-    {
-      "description": "Release notes preset: conventional-changelog-conventionalcommits 10 needs conventional-changelog-writer 9, which release-notes-generator 14 does not bring; hold it below 10 until the generator moves",
-      "matchDepNames": ["conventional-changelog-conventionalcommits"],
-      "allowedVersions": "<10"
     },
     {
       "description": "Base images (node build stage, distroless runtime): automerge minor, patch and digest",

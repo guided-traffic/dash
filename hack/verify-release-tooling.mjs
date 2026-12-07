@@ -14,6 +14,10 @@
 // step - rendering release notes with the installed writer - so an
 // incompatible bump goes red in PR CI instead of on main.
 //
+// The two plugins are not pinned in package.json: they are the versions
+// semantic-release itself depends on, hoisted to the root node_modules, which
+// is where both this script and semantic-release load them from.
+//
 // Run via: make test-release-tooling (CI: the release-tooling job).
 
 import { readFile } from "node:fs/promises";

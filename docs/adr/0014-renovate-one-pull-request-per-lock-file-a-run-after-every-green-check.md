@@ -11,6 +11,10 @@ and [.github/workflows/release.yml](../../.github/workflows/release.yml). Verifi
 open minor and patch updates into `renovate/go-modules` (four modules) and `renovate/frontend-npm`
 (Angular, vitest, Playwright) and listed no update of `k8s.io/kube-openapi`. **Not verified:** the run
 after a check (D2) has not run on GitHub yet.
+**Amended** 2026-12-07: D5, Renovate writes lock files with npm 11. Verified: `renovate-config-validator
+--strict` (Renovate 45) accepts the file; npm 11.21.3 writes the root lock file for semantic-release
+26.0.1, and npm with `--allow-remote=none` (npm 12's default) fails on it with the error of #57.
+**Not verified:** the next Renovate run on GitHub.
 
 ## Context
 
@@ -53,6 +57,14 @@ compile.
 **D4 — Every job with Node.js runs the major of `NODE_VERSION`**, the release jobs included, never an
 alias like `lts/*`: the one Node of ADR 0006 D1, moved by Renovate in a pull request that CI tests.
 
+**D5 — Renovate writes lock files with npm 11** (`"constraints": {"npm": "^11"}`), the npm that Node 26
+ships and that CI and a local install run. Without the constraint Renovate installed the newest npm,
+12.2.2, whose default `allow-remote=none` refuses the registry tarball of a package that declares
+`bundleDependencies` under `--package-lock-only` (npm/cli#9800; no npm release carries a fix on
+2026-12-07). semantic-release 26 brings npm 12 through `@semantic-release/npm`, so its pull request
+#57 failed with `EALLOWREMOTE` on `npm-12.2.2.tgz`, kept the old lock file, and `npm ci` refused the
+branch. The constraint moves to the next major with the Node that ships it.
+
 ## Consequences
 
 - One failing update holds its whole group. The group's checks name the failing step; the update is
@@ -68,6 +80,10 @@ alias like `lts/*`: the one Node of ADR 0006 D1, moved by Renovate in a pull req
   on its next run (`- autoclosed`), #1 too, as D3 disables its update.
 
 ## Alternatives considered
+
+- **`allow-remote=all` in an `.npmrc` or in Renovate's npmrc** (D5). Rejected: it turns off npm 12's
+  guard against remote tarballs to work around its bug, and Renovate would still write lock files
+  with a different npm than CI.
 
 - **A ruleset on `main` with required checks and auto-merge allowed**, so GitHub merges the moment the
   checks pass (`platformAutomerge`). Rejected for now: the owner pushes to `main` directly, which a

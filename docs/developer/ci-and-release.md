@@ -40,8 +40,15 @@ Daily at 02:00 Europe/Berlin with the GitHub App's token, and again after every 
 run on one of its own `renovate/` branches, so a green pull request is merged within minutes; one run at
 a time. Minor and patch updates come in one pull request per lock file: `renovate/go-modules`,
 `renovate/frontend-npm`, `renovate/release-tooling`, `renovate/icon-packs`; a major comes alone and
-waits for a person. The rules are [ADR 0006](../adr/0006-one-version-of-every-tool.md) D4 as amended by
+waits for a person. Renovate writes the lock files with npm 11, the npm of Node 26 (ADR 0014 D5).
+The rules are [ADR 0006](../adr/0006-one-version-of-every-tool.md) D4 as amended by
 [ADR 0014](../adr/0014-renovate-one-pull-request-per-lock-file-a-run-after-every-green-check.md).
+
+The release tooling at the root pins `semantic-release`, `@semantic-release/git`,
+`@semantic-release/github` and the `conventionalcommits` preset. The commit analyzer and the
+release-notes generator are the versions semantic-release brings: a root pin of either shadows them,
+as `@semantic-release/release-notes-generator` 14 did with `conventional-changelog-writer` 8 against
+the preset's need for writer 9. `npm ls conventional-changelog-writer --all` shows one version.
 
 ## Secrets and settings
 
