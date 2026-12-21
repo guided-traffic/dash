@@ -82,6 +82,33 @@ const context = {
   nextRelease: { gitTag: "v2.0.0", gitHead: COMMITS[3].hash, version: "2.0.0" },
 };
 
+// Step 0: every plugin of .releaserc.json must load and offer a step of the
+// release. Renovate merges majors of the plugins by itself (docs/adr/0014 D6),
+// and git and github run nowhere else before the release on main.
+const STEPS = [
+  "verifyConditions",
+  "analyzeCommits",
+  "verifyRelease",
+  "generateNotes",
+  "prepare",
+  "publish",
+  "addChannel",
+  "success",
+  "fail",
+];
+for (const entry of releaserc.plugins) {
+  const name = Array.isArray(entry) ? entry[0] : entry;
+  let plugin;
+  try {
+    plugin = await import(name);
+  } catch (error) {
+    fail(`${name} does not load`, error);
+  }
+  if (!STEPS.some((step) => typeof plugin[step] === "function")) {
+    fail(`${name} exports no step of the release`);
+  }
+}
+
 // Step 1: the analyzer must load the preset and classify the commit set.
 const { analyzeCommits } = await import("@semantic-release/commit-analyzer");
 const analyzerConfig = pluginConfigFrom(
