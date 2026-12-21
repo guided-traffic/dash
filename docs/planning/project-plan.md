@@ -652,7 +652,7 @@ modules, `backend/` and `frontend/server/`.
   filtered to this repository.
 - **`renovate.json`**: cowork's rules — Go version grouped across `go.mod`, the Containerfile, the
   workflow and the release template, patches at once and minors after seven days (ADR 0062); Go
-  modules and frontend npm minor and patch automerged, majors by hand; Angular as one group;
+  modules and frontend npm minor and patch automerged, majors after seven days (ADR 0014 D6); Angular as one group;
   TypeScript held to Angular's peer range; GitHub Actions automerged, majors included; Makefile pins
   through the custom regex manager. Without cowork's PostgreSQL, Silo, Dex, sqlc, PrimeNG and nginx
   rules. New: the distroless base pinned by digest and automerged (`:automergeDigest`, which cowork

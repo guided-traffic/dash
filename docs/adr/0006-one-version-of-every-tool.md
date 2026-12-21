@@ -7,7 +7,8 @@ repository nightly since 2026-10-28 and merged its first pull requests itself (#
 **Amended** 2026-11-08 by [ADR 0014](0014-renovate-one-pull-request-per-lock-file-a-run-after-every-green-check.md):
 D4's minor and patch updates move in one pull request per lock file, Renovate runs again after the
 green checks of its own pull requests, `k8s.io/kube-openapi` moves with the Kubernetes modules only,
-and every job with Node.js runs D1's Node.
+and every job with Node.js runs D1's Node. **Amended** 2026-12-21 by ADR 0014 D6: a major merges itself
+too, once it is seven days old.
 
 ## Context
 
@@ -30,7 +31,8 @@ CI runs the same targets.
 across both `go.mod` files, both Containerfiles, the workflows and the release template; the Makefile
 pins automerge minor and patch; Angular moves as one group; distroless digests automerge; majors wait
 for a person, except GitHub Actions. *(Amended by ADR 0014 D1 to D3: one pull request per lock file,
-a run after every green check, kube-openapi with Kubernetes.)*
+a run after every green check, kube-openapi with Kubernetes; and by its D6: majors no longer wait for a
+person.)*
 
 ## Consequences
 

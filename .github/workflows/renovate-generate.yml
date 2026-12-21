@@ -1,0 +1,111 @@
+name: Renovate Generated Code
+# A new oapi-codegen or kin-openapi writes other generated code, which Renovate
+# does not write: this workflow runs make generate on its pull request and pushes
+# the difference to the branch, and the push starts the checks again
+# (docs/adr/0014 D8).
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - Makefile
+      - backend/go.mod
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  GO_VERSION: '1.27.5'
+
+jobs:
+  # Runs the generator, third-party code of the version under test: without the
+  # App's token and without git credentials.
+  generate:
+    name: Generate
+    if: >-
+      startsWith(github.head_ref, 'renovate/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: self-hosted
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: backend/go.sum
+
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y build-essential
+
+      - name: Generate
+        run: make generate
+
+      - name: Take the difference
+        id: diff
+        run: |
+          git diff --binary -- backend/api/openapi.gen.json backend/internal/api/apigen > generated.patch
+          if [ -s generated.patch ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Upload the difference
+        if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: generated-patch
+          path: generated.patch
+          retention-days: 1
+
+  # Holds the App's token and runs nothing of the pull request: it applies the
+  # difference to the generated files only. Not GITHUB_TOKEN: its push would not
+  # start the checks. The commit carries Renovate's own author, else Renovate
+  # takes the branch for edited by a person and neither updates nor merges it.
+  push:
+    name: Push the generated code
+    needs: generate
+    if: needs.generate.outputs.changed == 'true'
+    runs-on: self-hosted
+    timeout-minutes: 5
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Download the difference
+        uses: actions/download-artifact@v8
+        with:
+          name: generated-patch
+          path: ${{ runner.temp }}/generated
+
+      - name: Commit and push
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git apply --index \
+            --include='backend/api/openapi.gen.json' \
+            --include='backend/internal/api/apigen/*' \
+            "$RUNNER_TEMP/generated/generated.patch"
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "chore: regenerate the API code"
+          git push origin "HEAD:refs/heads/$HEAD_REF"

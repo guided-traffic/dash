@@ -55,7 +55,7 @@ dash/
 │   ├── coverage.py               # merges Go profiles of both modules and runs
 │   └── verify-release-tooling.mjs
 ├── docs/                         # adr/, developer/, security/, planning/, images/ (the README's screenshots)
-├── .github/                      # workflows/{release,build,renovate}.yml, release-template.hbs, badges/
+├── .github/                      # workflows/{release,build,renovate,renovate-generate}.yml, release-template.hbs, badges/
 ├── Makefile, renovate.json, .releaserc.json, package.json (semantic-release)
 └── AGENTS.md, README.md, SECURITY.md, ATTRIBUTION.md, LICENSE
 ```

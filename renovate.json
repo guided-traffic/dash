@@ -12,7 +12,7 @@
   "labels": [
     "dependencies"
   ],
-  "platformAutomerge": true,
+  "platformAutomerge": false,
   "automergeType": "pr",
   "automergeStrategy": "squash",
   "ignoreTests": false,
@@ -36,11 +36,16 @@
       "allowedVersions": ">=6.0 <6.1"
     },
     {
-      "description": "npm (packageManager field): automerge minor and patch, a major waits",
+      "description": "npm (packageManager field): automerge minor and patch",
       "matchManagers": ["npm"],
       "matchDepTypes": ["packageManager"],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": true
+    },
+    {
+      "description": "The npm constraint above moves by hand, with the Node that ships the next npm major (docs/adr/0014 D5)",
+      "matchManagers": ["renovate-config"],
+      "enabled": false
     },
     {
       "description": "Go version: one group across both go.mod files, both Containerfiles, the workflows and the release template",
@@ -104,11 +109,12 @@
       "enabled": false
     },
     {
-      "description": "Go modules: a major of a direct require waits for a person",
+      "description": "Go modules: a major of a direct require after a release age of seven days (docs/adr/0014 D6)",
       "matchManagers": ["gomod"],
       "matchDepTypes": ["require"],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
+      "minimumReleaseAge": "7 days",
+      "automerge": true,
       "labels": ["dependencies", "major-update"]
     },
     {
@@ -136,11 +142,12 @@
       "automerge": true
     },
     {
-      "description": "Frontend npm: a major waits for a person (Angular majors carry migrations)",
+      "description": "Frontend npm: a major after a release age of seven days (docs/adr/0014 D6)",
       "matchManagers": ["npm"],
       "matchFileNames": ["frontend/package.json"],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
+      "minimumReleaseAge": "7 days",
+      "automerge": true,
       "labels": ["dependencies", "major-update"]
     },
     {
@@ -158,14 +165,15 @@
       "matchFileNames": ["backend/icons/sources.yaml"],
       "groupName": "Icon catalogues",
       "groupSlug": "icon-catalogues",
-      "schedule": ["before 6am on monday"],
+      "schedule": ["on monday"],
       "automerge": false
     },
     {
-      "description": "Release tooling (root package.json): automerge minor and patch, in one pull request for the root package-lock.json (docs/adr/0014 D1); the release-tooling job proves the set still renders notes",
+      "description": "Release tooling (root package.json): automerge every update after seven days, majors included, in one pull request: a semantic-release patch may need the next major of its plugins (docs/adr/0014 D1); the release-tooling job proves the set loads and still renders notes",
       "matchManagers": ["npm"],
       "matchFileNames": ["package.json"],
-      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "separateMajorMinor": false,
+      "minimumReleaseAge": "7 days",
       "groupName": "Release tooling",
       "groupSlug": "release-tooling",
       "automerge": true
@@ -177,11 +185,18 @@
       "automerge": true
     },
     {
-      "description": "Base images: a major waits for a person",
+      "description": "Base images: a major after a release age of seven days (docs/adr/0014 D6)",
       "matchManagers": ["dockerfile"],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
+      "minimumReleaseAge": "7 days",
+      "automerge": true,
       "labels": ["dependencies", "major-update"]
+    },
+    {
+      "description": "Node.js: one group across the frontend build stage and the workflows, so CI and the image never run two majors",
+      "matchDepNames": ["node"],
+      "groupName": "Node.js",
+      "groupSlug": "node"
     },
     {
       "description": "kind and its node image move together",
@@ -203,16 +218,25 @@
       "automerge": true
     },
     {
-      "description": "Makefile pins (custom regex manager): automerge minor and patch at once, the Go tools ahead of the Go version they must understand",
+      "description": "trivy-action: the IP allow list of the aquasecurity organisation refuses the App token on the GitHub API, so its tags are read with git",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["aquasecurity/trivy-action"],
+      "overrideDatasource": "git-tags",
+      "overridePackageName": "https://github.com/aquasecurity/trivy-action"
+    },
+    {
+      "description": "Makefile pins (custom regex manager): automerge minor and patch at once, the Go tools ahead of the Go version they must understand; never the logo catalogues, whose SHA-256 a person sets",
       "matchManagers": ["custom.regex"],
+      "matchFileNames": ["!backend/icons/sources.yaml"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true
     },
     {
-      "description": "Makefile pins: a major waits for a person",
+      "description": "Makefile pins and the workflows' Node.js: a major after a release age of seven days (docs/adr/0014 D6)",
       "matchManagers": ["custom.regex"],
       "matchUpdateTypes": ["major"],
-      "automerge": false,
+      "minimumReleaseAge": "7 days",
+      "automerge": true,
       "labels": ["dependencies", "major-update"]
     },
     {

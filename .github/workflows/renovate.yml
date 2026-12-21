@@ -4,9 +4,10 @@ on:
   schedule:
     - cron: '0 2 * * *'
       timezone: "Europe/Berlin"
-  # Again as soon as the checks of one of its own pull requests finished green,
-  # so Renovate merges it within minutes instead of on the next night, and
-  # rebases what that merge put in conflict (docs/adr/0014 D2).
+  # Again as soon as the checks of one of its own pull requests finished: green,
+  # Renovate merges it within minutes instead of on the next night, and rebases
+  # what that merge put in conflict (docs/adr/0014 D2); failed for the first
+  # time, the failed jobs run once more (D7).
   workflow_run:
     workflows: ["Test and Release"]
     types: [completed]
@@ -27,9 +28,12 @@ on:
 permissions:
   contents: read
 
-# One Renovate at a time: a run a check starts while another runs waits for it.
+# One Renovate at a time: a run a green check starts while another runs waits for
+# it. A group holds one waiting run and a newer one replaces it, so a run after a
+# check that was not green has a group of its own: it starts no Renovate, and in
+# the shared group it would throw out the green one that waits.
 concurrency:
-  group: renovate
+  group: ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success') && format('renovate-check-{0}', github.run_id) || 'renovate' }}
   cancel-in-progress: false
 
 jobs:
@@ -65,3 +69,25 @@ jobs:
           RENOVATE_AUTODISCOVER: 'true'
           RENOVATE_AUTODISCOVER_FILTER: 'guided-traffic/dash'
           RENOVATE_REQUIRE_CONFIG: 'required'
+
+  # The failed jobs of a Renovate pull request run once more, once: a mirror that
+  # answered 404 must not keep an update open for weeks (docs/adr/0014 D7).
+  retry:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt == 1 &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: self-hosted
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Run the failed jobs again
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.reRunWorkflowFailedJobs({
+              ...context.repo,
+              run_id: context.payload.workflow_run.id,
+            });
