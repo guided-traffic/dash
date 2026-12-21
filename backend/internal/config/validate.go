@@ -11,7 +11,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"k8s.io/apimachinery/pkg/util/validation"
+	"k8s.io/apimachinery/pkg/api/validate/content"
 
 	"github.com/guided-traffic/dash/backend/internal/badges"
 	"github.com/guided-traffic/dash/backend/internal/icons"
@@ -96,7 +96,7 @@ func (v *validator) labelSelector(p string, s LabelSelector) {
 	for _, key := range slices.Sorted(maps.Keys(s.MatchLabels)) {
 		kp := mapKey(p+".matchLabels", key)
 		v.labelKey(kp, key)
-		if len(validation.IsValidLabelValue(s.MatchLabels[key])) > 0 {
+		if len(content.IsLabelValue(s.MatchLabels[key])) > 0 {
 			v.add(kp, "must be a label value: at most 63 letters, digits, '-', '_' or '.', starting and ending with a letter or digit")
 		}
 	}
@@ -116,7 +116,7 @@ func (v *validator) labelSelector(p string, s LabelSelector) {
 			v.add(ep+".operator", "must be In, NotIn, Exists or DoesNotExist")
 		}
 		for j, value := range e.Values {
-			if len(validation.IsValidLabelValue(value)) > 0 {
+			if len(content.IsLabelValue(value)) > 0 {
 				v.add(fmt.Sprintf("%s.values[%d]", ep, j), "must be a label value: at most 63 letters, digits, '-', '_' or '.', starting and ending with a letter or digit")
 			}
 		}
@@ -124,7 +124,7 @@ func (v *validator) labelSelector(p string, s LabelSelector) {
 }
 
 func (v *validator) labelKey(p, key string) {
-	if len(validation.IsQualifiedName(key)) > 0 {
+	if len(content.IsLabelKey(key)) > 0 {
 		v.add(p, "must be a label key such as app or app.kubernetes.io/name")
 	}
 }
@@ -390,7 +390,7 @@ func (v *validator) match(p string, m BadgeMatch) {
 	v.each(p+".hosts", m.Hosts, isHostGlob, "must be a host name, '*' standing for any part of it, such as *.home.arpa")
 	v.labelSelector(p+".labels", m.Labels)
 	for _, key := range slices.Sorted(maps.Keys(m.Annotations)) {
-		if len(validation.IsQualifiedName(key)) > 0 {
+		if len(content.IsLabelKey(key)) > 0 {
 			v.add(mapKey(p+".annotations", key), "must be an annotation key such as example.com/tier")
 		}
 	}
@@ -406,9 +406,9 @@ func (v *validator) each(p string, list []string, ok func(string) bool, message 
 	}
 }
 
-func isDNS1123Subdomain(s string) bool { return len(validation.IsDNS1123Subdomain(s)) == 0 }
+func isDNS1123Subdomain(s string) bool { return len(content.IsDNS1123Subdomain(s)) == 0 }
 
-func isDNS1123Label(s string) bool { return len(validation.IsDNS1123Label(s)) == 0 }
+func isDNS1123Label(s string) bool { return len(content.IsDNS1123Label(s)) == 0 }
 
 func isHost(s string) bool { return isDNS1123Subdomain(s) || net.ParseIP(s) != nil }
 
