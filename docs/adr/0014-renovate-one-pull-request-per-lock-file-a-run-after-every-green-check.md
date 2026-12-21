@@ -22,8 +22,11 @@ seven days): D1 and D5 amended, D2 corrected, D6 to D9 new; ADR 0006 D4 is marke
 [verify-release-tooling.mjs](../../hack/verify-release-tooling.mjs). Verified: the validator (Renovate
 45.44.5, `--strict`) accepts the file; a local dry run puts the four release tooling updates, two of them
 majors, into `renovate/release-tooling`, a Node.js major of the Containerfile and the workflows into
-`renovate/major-node`, and proposes no npm constraint. **Not verified:** what only a run on GitHub
-shows: the waiting run of D2, the retry of D7, the pushed code of D8, the tags of D9.
+`renovate/major-node`, and proposes no npm constraint. Verified on GitHub the same day: the
+generated code of #67 was pushed to its branch, its checks ran again and Renovate merged it two minutes
+after they passed (D8); the failed job of #122 ran once more and not a third time, and its end started
+the next workflow run (D7); the tags of `trivy-action` come from `git ls-remote` (D9). **Not verified:** a
+green run waiting while a later check fails (D2), and a major merged by itself after its seven days (D6).
 
 ## Context
 
