@@ -7,7 +7,7 @@ selfhst:
   name: selfh.st icons
   repository: https://github.com/selfhst/icons
   # renovate: datasource=git-refs depName=https://github.com/selfhst/icons branch=main
-  commit: 1d65d45a42e6323b54b8096967b1ea4b65321f97
+  commit: 26838a2680bca61c90ee274ec399115c1bb33edb
   sha256: 52db133fec7a044f7c66261da92c5b414c1bd4c992423a6e6837e2f7cf344ede
   index: index.json
   license: CC-BY-4.0
@@ -15,7 +15,7 @@ dashboard-icons:
   name: Dashboard Icons
   repository: https://github.com/homarr-labs/dashboard-icons
   # renovate: datasource=git-refs depName=https://github.com/homarr-labs/dashboard-icons branch=main
-  commit: d3b9234dd56f3af5862f06741f0dce101193b3df
+  commit: a3b1928ca23eb004d33577c7473474aeb0d58bef
   sha256: 7673e82352f587d59376a3ec962b39db7891b067f499ddb6f3405020d749d847
   index: metadata.json
   license: Apache-2.0
